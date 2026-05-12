@@ -1,5 +1,6 @@
 package game.ruotadellafortuna.ruotadellafortuna.controller;
 
+import game.ruotadellafortuna.ruotadellafortuna.Game;
 import game.ruotadellafortuna.ruotadellafortuna.model.ListaGiocatori;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -28,14 +29,17 @@ public class InserimentoController {
         listaGiocatori.addGiocatore(giocatore2);
         listaGiocatori.addGiocatore(giocatore3);
 
-            System.out.println("Giocatori inseriti: " + listaGiocatori.getNomi());
+        System.out.println("Giocatori inseriti: " + listaGiocatori.getNomi());
 
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("InterfacciaDiGioco.fxml"));
+                var x = Game.class.getResource("InterfacciaDiGioco.fxml");
+            Parent root = FXMLLoader.load(x);
 
             Stage newStage = new Stage();
             newStage.setScene(new Scene(root));
             newStage.show();
+            Stage currentStage = (Stage) FormButton.getScene().getWindow();
+            currentStage.close();
 
         } catch (Exception e) {
             e.printStackTrace();
