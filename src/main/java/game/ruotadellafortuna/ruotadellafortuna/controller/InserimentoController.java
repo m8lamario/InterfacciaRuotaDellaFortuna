@@ -1,0 +1,45 @@
+package game.ruotadellafortuna.ruotadellafortuna.controller;
+
+import game.ruotadellafortuna.ruotadellafortuna.model.ListaGiocatori;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+public class InserimentoController {
+    @FXML
+    public TextField g1;
+    public TextField g2;
+    public TextField g3;
+    public Button FormButton;
+    @FXML
+    protected void onFormButtonClick() {
+        String giocatore1 = g1.getText();
+        String giocatore2 = g2.getText();
+        String giocatore3 = g3.getText();
+
+
+        ListaGiocatori listaGiocatori = new ListaGiocatori();
+        listaGiocatori.addGiocatore(giocatore1);
+        listaGiocatori.addGiocatore(giocatore2);
+        listaGiocatori.addGiocatore(giocatore3);
+
+            System.out.println("Giocatori inseriti: " + listaGiocatori.getNomi());
+
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("InterfacciaDiGioco.fxml"));
+
+            Stage newStage = new Stage();
+            newStage.setScene(new Scene(root));
+            newStage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+}
