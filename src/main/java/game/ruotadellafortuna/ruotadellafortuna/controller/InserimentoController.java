@@ -7,7 +7,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
@@ -32,14 +31,20 @@ public class InserimentoController {
         System.out.println("Giocatori inseriti: " + listaGiocatori.getNomi());
 
         try {
-                var x = Game.class.getResource("InterfacciaDiGioco.fxml");
-            Parent root = FXMLLoader.load(x);
+            var x = Game.class.getResource("InterfacciaDiGioco.fxml");
 
-            Stage newStage = new Stage();
-            newStage.setScene(new Scene(root));
-            newStage.show();
-            Stage currentStage = (Stage) FormButton.getScene().getWindow();
-            currentStage.close();
+            FXMLLoader loader = new FXMLLoader(x);
+            Parent root = loader.load();
+
+            ControllerDiGioco controller = loader.getController();
+            controller.setNomi(giocatore1, giocatore2, giocatore3);
+
+            // Prendo lo stage dalla scena del pulsante premuto e sovrascrivo la scena
+            Stage stage = (Stage) FormButton.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+
+            // Nota: non è necessario aprire una nuova Stage se si vuole solo cambiare la scena
 
         } catch (Exception e) {
             e.printStackTrace();
